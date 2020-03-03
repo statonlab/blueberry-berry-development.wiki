@@ -70,14 +70,25 @@ cd 3_purge_hap
 conda actiave purge_hap # load the environment
 # generate coverage histogram
 nohup purge_haplotigs hist -b ../2_minimap/aligned.bam -g ../../contigs/Blueberry_50X_longmem.contigs.arrow_rd2_pilon_filtered.fasta -t 8
+```
+Output [a read histogram](https://github.com/statonlab/blueberry-berry-development/blob/master/img/aligned.bam.histogram.png). According to [author example](https://bitbucket-assetroot.s3.amazonaws.com/repository/Ej8Mz7/84978409-phased_coverage_histogram.png?AWSAccessKeyId=AKIAIQWXW6WLXMB5QZAQ&Expires=1583259605&Signature=rEDyA9ZKQ5%2FB7vrRSx3SUwA17wc%3D) eyeball the parameters for the next step.
+```bash
 # analyze coverage on a contig by contig basis
 # Based on the aligned.bam.histogram.png histogram, eyeball the l, m, h parameters according to example given in the manual. 
 purge_haplotigs cov -i aligned.bam.genecov -l 20 -m 80 -h 135 \
             -o coverage_stats.csv
+```
+Use the output `coverage_stats.csv` and the diploid assembly to run the purge haplotigs pipeline.
+```bash
 # Run purging pipeline
 nohup purge_haplotigs purge -g ../../contigs/Blueberry_50X_longmem.contigs.arrow_rd2_pilon_filtered.fasta -c coverage_stats.csv &
 ```
-Get results of primary contigs in `curated.fasta`, all haplotigs in `curated.haplotigs,fasta`, very low/high coverage contigs in `curated.artefacts.fasta`. Check the stats of the primary contigs:
+Get results files:
+`curated.fasta` - primary contigs .       
+`curated.haplotigs,fasta` - all haplotigs .        
+`curated.artefacts.fasta`- very low/high coverage contigs .      
+
+Check the stats of the primary contigs:
 ```bash
 /staton/unpublished_lab_code/perl/fasta_scripts/avg_n50.pl curated.fasta
 # The number of contigs is 130
@@ -105,7 +116,7 @@ tar -xvf embryophyta_odb10.tar.gz
 cp -r /staton/spack/opt/spack/linux-rhel8-ivybridge/gcc-9.2.0/augustus-3.3.2-ioda5j2kzjuzlpbcj6ovsvka35hpwmvc/config/ ./
 export AUGUSTUS_CONFIG_PATH="/staton/projects/blueberry_fruit_development/scaffold/analysis_Feb2020/4_BUSCO/config"
 # run BUSCO
-run_BUSCO.py -i ../../contigs/Blueberry_50X_longmem.contigs.arrow_rd2_pilon_filtered.fasta \
+run_BUSCO.py -i <genome assembly> \
 -m geno \
 -o diplo \
 -l embryophyta_odb10
