@@ -71,7 +71,7 @@ conda actiave purge_hap # load the environment
 # generate coverage histogram
 nohup purge_haplotigs hist -b ../2_minimap/aligned.bam -g ../../contigs/Blueberry_50X_longmem.contigs.arrow_rd2_pilon_filtered.fasta -t 8
 ```
-Output [a read histogram](https://github.com/statonlab/blueberry-berry-development/blob/master/img/aligned.bam.histogram.png). According to [author example](https://bitbucket-assetroot.s3.amazonaws.com/repository/Ej8Mz7/84978409-phased_coverage_histogram.png?AWSAccessKeyId=AKIAIQWXW6WLXMB5QZAQ&Expires=1583259605&Signature=rEDyA9ZKQ5%2FB7vrRSx3SUwA17wc%3D) eyeball the parameters for the next step.
+Output [a read histogram](https://raw.githubusercontent.com/statonlab/blueberry-berry-development/master/img/aligned.bam.histogram.png). According to [author example](https://bitbucket-assetroot.s3.amazonaws.com/repository/Ej8Mz7/84978409-phased_coverage_histogram.png?AWSAccessKeyId=AKIAIQWXW6WLXMB5QZAQ&Expires=1583259605&Signature=rEDyA9ZKQ5%2FB7vrRSx3SUwA17wc%3D) eyeball the parameters for the next step.
 ```bash
 # analyze coverage on a contig by contig basis
 # Based on the aligned.bam.histogram.png histogram, eyeball the l, m, h parameters according to example given in the manual. 
