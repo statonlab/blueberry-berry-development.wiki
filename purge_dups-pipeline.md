@@ -31,5 +31,7 @@ cd 5_purge_dup
 ```bash
 # add runner path to the system
 export PATH="${PATH}:/staton/software/purge_dups/runner/runner/"
+# add minimap2 path in the system
+export PATH="${PATH}:/staton/software/minimap2-2.17_x64-linux/"
 nohup /staton/software/purge_dups/scripts/run_purge_dups.py -p bash config.vdarrowwii.json /staton/software/purge_dups/bin Vdarrowii &
 ```
