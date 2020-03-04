@@ -102,6 +102,9 @@ Check the stats of the primary contigs:
 # N90: 2668790
 # L50: 58
 ```
+### Purge_dups pipeline
+Try [[purge_dups pipeline ]] on the draft contigs to compare with purge haplotigs pipeline.
+
 ### BUSCO genome completeness
 Reinstall busco on spack and updated in the [documentation](https://github.com/mestato/statonlabprivate/wiki/BUSCO-assessments).           
 * Run BUSCO on diploid and primary haplotype genome
