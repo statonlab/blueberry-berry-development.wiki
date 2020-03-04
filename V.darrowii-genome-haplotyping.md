@@ -103,7 +103,21 @@ Check the stats of the primary contigs:
 # L50: 58
 ```
 ### Purge_dups pipeline
-Try [[purge_dups pipeline ]] on the draft contigs to compare with purge haplotigs pipeline.
+Try [[purge_dups pipeline ]] on the draft contigs to compare with purge haplotigs pipeline.     
+The primary contigs stats:
+```bash
+/staton/unpublished_lab_code/perl/fasta_scripts/avg_n50.pl Blueberry_50X_longmem.purged.fa
+# The number of contigs is 319
+# The total length of the contigs is 582592357
+# The average length of the contigs is 1826308.32915361
+# The largest contig is 35835401
+# The smallest contig is 5147
+# The number of Ns is 12650
+# N50: 8387628
+# L50: 16
+# N90: 1431305
+# L50: 72
+```
 
 ### BUSCO genome completeness
 Reinstall busco on spack and updated in the [documentation](https://github.com/mestato/statonlabprivate/wiki/BUSCO-assessments).           
