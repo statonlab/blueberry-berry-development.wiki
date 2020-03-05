@@ -47,4 +47,4 @@ spack load busco
 export AUGUSTUS_CONFIG_PATH="/staton/projects/blueberry_fruit_development/scaffold/analysis_Feb2020/4_BUSCO/config"
 run_BUSCO.py -i Blueberry_50X_longmem.contigs.arrow_rd2_pilon_filtered/seqs/Blueberry_50X_longmem.purged.fa -o purged_busco -l ../4_BUSCO/embryophyta_odb10/ -m geno
 ```
-[The purged assemble and BUSCO stats are here](https://docs.google.com/spreadsheets/d/1g8CEgukUqNqBaDnr1SqNJRGGkhPUgzDRTNoRftFjUUI/edit?usp=sharing)
+[The purged assembly and BUSCO stats are here](https://docs.google.com/spreadsheets/d/1g8CEgukUqNqBaDnr1SqNJRGGkhPUgzDRTNoRftFjUUI/edit?usp=sharing)
