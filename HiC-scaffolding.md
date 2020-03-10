@@ -42,6 +42,8 @@ awk 'BEGIN{OFS="\t"}{print $1, $NF}' Blueberry_50X_longmem.purged_DpnII.txt > Bl
 cd /staton/projects/blueberry_fruit_development/scaffold/analysis_Feb2020/6_juicer
 ln -s n -s /staton/projects/blueberry_fruit_development/raw_data/HiC/ ./fastq
 
+# load the dependency BWA
+spack load bwa@0.7.17%gcc@9.2.0
 # Run juicer.sh from CPU version
 nohup bash /staton/software/juicer/scripts/juicer.sh \
 -g Blueberry_purge_dup \
