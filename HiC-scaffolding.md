@@ -48,6 +48,7 @@ spack load bwa@0.7.17%gcc@9.2.0
 nohup bash /staton/software/juicer/scripts/juicer.sh \
 -g Blueberry_purge_dup \
 -D /staton/software/juicer \
+-t 30 \
 -d /staton/projects/blueberry_fruit_development/scaffold/analysis_Feb2020/6_juicer \
 -z ./references/Blueberry_50X_longmem.purged.fa \
 -p ./restriction_sites/Blueberry_50X_longmem.purged.chrom.sizes \
