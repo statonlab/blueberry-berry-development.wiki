@@ -54,3 +54,22 @@ nohup bash /staton/software/juicer/scripts/juicer.sh \
 -p ./restriction_sites/Blueberry_50X_longmem.purged.chrom.sizes \
 -y ./restriction_sites/Blueberry_50X_longmem.purged_DpnII.txt &
 ```
+It took ~ 10 hours to finish. 
+
+### Scaffold assembly with 3D-DNA pipeline
+Download the 3d-dna package and no installation needed. 
+```bash
+cd /staton/software/
+git clone https://github.com/theaidenlab/3d-dna.git
+cd 3d-dna
+chmod +x run-asm-pipeline*
+```
+The program is ready to use! Follow the [instruction](http://aidenlab.org/assembly/manual_180322.pdf) with default settings.
+
+Using the `aligned/merge_nodups.txt` generated from juicer and the draft genome to run the 3d-dna pipeline. 
+```bash
+mkdir 7_3ddna
+cd 7_3ddna
+nohup bash /staton/software/3d-dna/run-asm-pipeline.sh ../6_juicer/references/Blueberry_50X_longmem.purged.fa ../6_juicer/aligned/merged_nodups.txt &
+```
+Generated output chromosome-length fasta files and hic files for visualization in Juicerbox, can be [download here](https://github.com/aidenlab/Juicebox/wiki/Download). 
