@@ -5,4 +5,5 @@ Welcome to the blueberry-berry-development wiki!
 ### Genome scaffolding 
 [[HiC scaffolding]]
 
+[[assembly assessment]]
 ### Genome annotation
