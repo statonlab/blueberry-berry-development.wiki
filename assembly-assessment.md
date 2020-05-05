@@ -31,7 +31,8 @@ HiRise version:
 #6825468 + 0 supplementary
 #0 + 0 duplicates
 #13213567 + 0 mapped (97.52% : N/A)
-new version:
+
+New version:
 13161136 + 0 in total (QC-passed reads + QC-failed reads)
 2888003 + 0 secondary
 6531227 + 0 supplementary
@@ -70,11 +71,13 @@ New version:
 ```
 3. HiC reads
 ```txt
+HiRise version:
 CATEGORY	PCT_PF_READS_ALIGNED
 FIRST_OF_PAIR	0.979634
 SECOND_OF_PAIR	0.97727
 PAIR	0.978452
-	
+
+New version:	
 FIRST_OF_PAIR	0.979258
 SECOND_OF_PAIR	0.976907
 PAIR	0.978082
