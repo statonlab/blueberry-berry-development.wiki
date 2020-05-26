@@ -7,3 +7,5 @@ Welcome to the blueberry-berry-development wiki!
 
 [[assembly assessment]]
 ### Genome annotation
+
+[[Synteny analysis]]
