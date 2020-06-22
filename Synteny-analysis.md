@@ -74,3 +74,7 @@ Change the output file names
 mv circos.svg circos.Vc_chr.Vd.svg
 mv circos.png circos.Vc_chr.Vd.png
 ```
+The default link numbers are 25,000. To increase the link limit, in the conf file, add a line
+```txt
+max_links* = 75000 # the number is the new max links number you want to give the program
+```
