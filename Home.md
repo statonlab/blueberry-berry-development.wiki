@@ -6,6 +6,8 @@ Welcome to the blueberry-berry-development wiki!
 [[HiC scaffolding]]
 
 [[assembly assessment]]
+
+[[Align RNAseq to both assemblies]]
 ### Genome annotation
 
 [[Synteny analysis]]
