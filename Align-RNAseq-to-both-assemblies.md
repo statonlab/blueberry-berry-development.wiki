@@ -29,3 +29,21 @@ cd ..
 	../raw_data/mRNA/S_12_2.fq.gz \
 	>& 2_RNAseq/gsnap.log
 ```
+
+### 3. Alignment metrics
+Using picard tools to assess the mapping rate
+```bash
+# first sort sam into bam and create index
+spack load samtools
+cd 2_RNAseq
+samtools sort -o $sample.sorted.bam $sample.sam
+samtools index $sample.sorted.bam
+
+# Next run picard to generate mapping metrics
+java -Xmx2g -jar /staton/software/OLD-Feb2020/picard-tools-2.9.0/picard.jar \
+CollectAlignmentSummaryMetrics \
+VALIDATION_STRINGENCY=LENIENT \
+R=/path/genome/fasta.fa \
+I=$SAMPLE.sort.bam \
+O=$SAMPLE.metrics
+```
