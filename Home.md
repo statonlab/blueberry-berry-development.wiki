@@ -1,4 +1,8 @@
-Welcome to the blueberry-berry-development wiki!       
+Shared directory on SCINET
+```
+/project/gbru/gbru_sharewithjiali/
+```
+    
 ### Genome assembly
 [[V.darrowii genome haplotyping]]
 
