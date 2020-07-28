@@ -17,3 +17,5 @@ Shared directory on SCINET
 ### Genome annotation
 
 [[Synteny analysis]]
+
+[[repeats masking and density ideogram]]
