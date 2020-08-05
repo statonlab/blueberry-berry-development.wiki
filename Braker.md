@@ -31,8 +31,6 @@ nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
 --softmasking on \
 --species=Vdarrowii_v1.2_RNASeqOnly &
 ```
-Get error `License key ".gm_key" not found`. Found this https://github.com/ablab/quast/issues/97. So copy the gm_key_64 from quast and put it in the home directory.
-```bash
-cp /staton/software/quast-5.0.2/quast_libs/genemark/gm_keys/gm_key_64 ~/.gm_key
-```
+Get error `License key ".gm_key" not found`. Found this https://github.com/ablab/quast/issues/97. Download a new license from http://exon.gatech.edu/GeneMark/license_download.cgi to the home directory.
+
 Run braker again. 
