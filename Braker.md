@@ -48,6 +48,7 @@ nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
 --AUGUSTUS_SCRIPTS_PATH=/staton/software/Augustus_3.3.3/scripts/ \
 --CDBTOOLS_PATH=/staton/software/cdbfasta/ \
 --ALIGNMENT_TOOL_PATH=/staton/software/gth-1.7.3-Linux_x86_64-64bit/bin \
+--PROTHINT_PATH=/staton/software/ProtHint/bin \
 --gth2traingenes \
 --geneMarkGtf=/staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker/GeneMark-ET/genemark.gtf \
 --cores=8 \
