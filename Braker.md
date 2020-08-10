@@ -34,3 +34,15 @@ nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
 Get error `License key ".gm_key" not found`. Found this https://github.com/ablab/quast/issues/97. Download a new license from http://exon.gatech.edu/GeneMark/license_download.cgi to the home directory.
 
 Run braker again. 
+* Run braker with Draper proteins
+```bash
+nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
+--genome=/staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
+--prot_seq=/staton/projects/blueberry_fruit_development/Vcorymbosum/V_corymbosum_Draper_v1.0-proteins-nameTruncated.fasta \
+--prg=gth \
+--gth2traingenes \
+--ALIGNMENT_TOOL_PATH=/staton/software/gth-1.7.3-Linux_x86_64-64bit/bin \
+--trainFromGth \
+--cores=8 \
+--species=Vdarrowii_v1.2_ProteinOnly &
+```
