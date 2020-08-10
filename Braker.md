@@ -41,8 +41,15 @@ nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
 --prot_seq=/staton/projects/blueberry_fruit_development/Vcorymbosum/V_corymbosum_Draper_v1.0-proteins-nameTruncated.fasta \
 --prg=gth \
 --gth2traingenes \
+--bam=/staton/projects/blueberry_fruit_development/annotation_20May/2_RNAmapping/berry_RNAseq.bam \
+--GENEMARK_PATH=/staton/software/GeneMark_012320/gm_et_linux_64/ \
+--AUGUSTUS_CONFIG_PATH=/staton/software/Augustus_3.3.3/config/ \
+--AUGUSTUS_BIN_PATH=/staton/software/Augustus_3.3.3/bin/ \
+--AUGUSTUS_SCRIPTS_PATH=/staton/software/Augustus_3.3.3/scripts/ \
+--CDBTOOLS_PATH=/staton/software/cdbfasta/ \
 --ALIGNMENT_TOOL_PATH=/staton/software/gth-1.7.3-Linux_x86_64-64bit/bin \
 --trainFromGth \
 --cores=8 \
---species=Vdarrowii_v1.2_ProteinOnly &
+--etpmode --softmasking \
+--species=Vdarrowii_v1.2_with_Protein &
 ```
