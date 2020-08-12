@@ -35,24 +35,32 @@ Get error `License key ".gm_key" not found`. Found this https://github.com/ablab
 
 Run braker again. 
 * Run braker with Draper proteins
+When providing close evolutionary distance protein fasta file, it did not execute gth program, but still finding `prothint.py`, which causes 'cannot find prothint.py' error. So we will run gth independently prior to braker.
+```bash
+nohup /staton/software/gth-1.7.3-Linux_x86_64-64bit/bin/gth \
+	-genomic /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
+	-protein /staton/projects/blueberry_fruit_development/Vcorymbosum/V_corymbosum_Draper_v1.0-proteins.fasta \
+	-gff3out \
+	-skipalignmentout \
+	-o Vc_gth.aln &
+```
+Then use the output gth alignment to run braker.
 ```bash
 nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
 --genome=/staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
---prot_seq=/staton/projects/blueberry_fruit_development/Vcorymbosum/V_corymbosum_Draper_v1.0-proteins-nameTruncated.fasta \
+--prot_aln=Vc_gth.aln \
 --prg=gth \
 --gth2traingenes \
+--trainFromGth \
 --bam=/staton/projects/blueberry_fruit_development/annotation_20May/2_RNAmapping/berry_RNAseq.bam \
 --GENEMARK_PATH=/staton/software/GeneMark_012320/gm_et_linux_64/ \
 --AUGUSTUS_CONFIG_PATH=/staton/software/Augustus_3.3.3/config/ \
 --AUGUSTUS_BIN_PATH=/staton/software/Augustus_3.3.3/bin/ \
 --AUGUSTUS_SCRIPTS_PATH=/staton/software/Augustus_3.3.3/scripts/ \
 --CDBTOOLS_PATH=/staton/software/cdbfasta/ \
---ALIGNMENT_TOOL_PATH=/staton/software/gth-1.7.3-Linux_x86_64-64bit/bin \
 --PROTHINT_PATH=/staton/software/ProtHint/bin \
---gth2traingenes \
---geneMarkGtf=/staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker/GeneMark-ET/genemark.gtf \
 --cores=8 \
 --gff3 \
---etpmode --softmasking \
+--softmasking \
 --species=Vdarrowii_v1.2_with_Protein &
 ```
