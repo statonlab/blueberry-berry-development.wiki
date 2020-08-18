@@ -74,3 +74,44 @@ cat plants/Rawdata/* ../Vcorymbosum/V_corymbosum_Draper_v1.0-proteins-nameTrunca
 conda activate braker # the program will use perl modules already installed in the braker environment. 
 nohup python /staton/software/ProtHint/bin/prothint.py /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked /staton/projects/blueberry_fruit_development/orthoDB/proteins.fasta --threads 20 &
 ```
+2. run braker using RNAseq and protein evidence from ProtHints
+```bash
+conda activate braker
+spack load samtools
+spack load bamtools
+spack load blast-plus@2.9.0
+nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
+--genome=/staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
+--etpmode \
+--bam=/staton/projects/blueberry_fruit_development/annotation_20May/2_RNAmapping/berry_RNAseq.bam \
+--GENEMARK_PATH=/staton/software/GeneMark_012320/gm_et_linux_64/ \
+--AUGUSTUS_CONFIG_PATH=/staton/software/Augustus_3.3.3/config/ \
+--AUGUSTUS_BIN_PATH=/staton/software/Augustus_3.3.3/bin/ \
+--AUGUSTUS_SCRIPTS_PATH=/staton/software/Augustus_3.3.3/scripts/ \
+--CDBTOOLS_PATH=/staton/software/cdbfasta/ \
+--gff3 \
+--softmasking \
+--evidence=/staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker_proteins_Vc/prothint/plants/evidence_augustus.gff \
+--prothints=/staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker_proteins_Vc/prothint/plants/prothint_augustus.gff \
+--species=Vdarrowii_v1.2_plant_Protein &
+```
+3. run braker with RNAseq and V.corymbosum proteins only
+```bash
+spack load samtools
+spack load bamtools
+spack load blast-plus@2.9.0
+nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
+--genome=/staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
+--etpmode \
+--bam=/staton/projects/blueberry_fruit_development/annotation_20May/2_RNAmapping/berry_RNAseq.bam \
+--GENEMARK_PATH=/staton/software/GeneMark_012320/gm_et_linux_64/ \
+--AUGUSTUS_CONFIG_PATH=/staton/software/Augustus_3.3.3/config/ \
+--AUGUSTUS_BIN_PATH=/staton/software/Augustus_3.3.3/bin/ \
+--AUGUSTUS_SCRIPTS_PATH=/staton/software/Augustus_3.3.3/scripts/ \
+--CDBTOOLS_PATH=/staton/software/cdbfasta/ \
+--gff3 \
+--softmasking \
+--evidence=/staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker_proteins_Vc/prothint/Vcory/evidence_augustus.gff \
+--prothints=/staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker_proteins_Vc/prothint/Vcory/prothint_augustus.gff \
+--species=Vdarrowii_v1.2_Vc_Protein &
+```
