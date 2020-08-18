@@ -64,3 +64,13 @@ nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
 --softmasking \
 --species=Vdarrowii_v1.2_with_Protein &
 ```
+Genomethreader cannot use multiple cores, and takes more than a week to run...so I changed to use prothint with GeneMark-ES. 
+
+1. using plant proteins from orthoDB and V.corymbosum proteins. Prepare protein database follow the [prothint manual](https://github.com/gatech-genemark/ProtHint#protein-database-preparation)
+```bash
+# download the orthodb plant set, concatenate V.corymbosum proteins
+cat plants/Rawdata/* ../Vcorymbosum/V_corymbosum_Draper_v1.0-proteins-nameTruncated.fasta > proteins.fasta
+# run prothint. default is using all available threads, will take up all cores, so specify using 20 threads here.
+conda activate braker # the program will use perl modules already installed in the braker environment. 
+nohup python /staton/software/ProtHint/bin/prothint.py /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked /staton/projects/blueberry_fruit_development/orthoDB/proteins.fasta --threads 20 &
+```
