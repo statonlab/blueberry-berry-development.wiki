@@ -21,3 +21,5 @@ Shared directory on SCINET
 [[repeats masking and density ideogram]]
 
 [[Braker]]
+
+[[Filtering gene hints]]
