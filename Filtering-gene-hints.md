@@ -1,3 +1,5 @@
+
+### Run gFACs
 ```bash
 spack load perl-bioperl
 perl /staton/software/gFACs-master/gFACs.pl \
@@ -17,4 +19,22 @@ perl /staton/software/gFACs-master/gFACs.pl \
  -p orthDB_filtered \
  -O /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/gFACs/ \
  /staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker_plant_proteins/braker/augustus.hints.gff3
+```
+### Run EnTAP
+1. config databases
+```bash
+cd /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP
+spack load diamond
+
+ln -s /staton/projects/green_ash_genome/version_1/1.2/analysis/4_BRAKER_filter/2_enTAP/uniprot_sprot.fasta
+ln -s /staton/projects/green_ash_genome/version_1/1.2/analysis/4_BRAKER_filter/2_enTAP/uniprot_trembl_plants.fasta
+ln -s /staton/software/EnTAP-v0.9.1-beta/eggnog_proteins.fa
+ln -s /staton/projects/green_ash_genome/version_1/1.2/analysis/4_BRAKER_filter/2_enTAP/refseq_plant.fasta
+
+/staton/software/EnTAP-v0.10.5-beta/EnTAP --config \
+-d ./eggnog_proteins.fa \
+-d ./refseq_plant.fasta \
+-d ./uniprot_sprot.fasta \
+-d ./uniprot_trembl_plants.fasta \
+--out-dir /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP
 ```
