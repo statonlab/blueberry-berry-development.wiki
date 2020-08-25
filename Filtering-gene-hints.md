@@ -25,6 +25,7 @@ perl /staton/software/gFACs-master/gFACs.pl \
 ```bash
 cd /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP
 spack load diamond
+which diamond # get the complete path to diamond execute and put it into entap_config.ini
 
 ln -s /staton/projects/green_ash_genome/version_1/1.2/analysis/4_BRAKER_filter/2_enTAP/uniprot_sprot.fasta
 ln -s /staton/projects/green_ash_genome/version_1/1.2/analysis/4_BRAKER_filter/2_enTAP/uniprot_trembl_plants.fasta
@@ -37,4 +38,17 @@ ln -s /staton/projects/green_ash_genome/version_1/1.2/analysis/4_BRAKER_filter/2
 -d ./uniprot_sprot.fasta \
 -d ./uniprot_trembl_plants.fasta \
 --out-dir /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP
+```
+It will create a `bin/` and a `databases/` directories storing the database files.
+
+2. Run EnTAP
+First, edit the `entap_config.ini` file to correct complete path of entap_database.bin, eggnog.db, and eggnog_proteins.dmnd, generated during configuration step.
+```bash
+nohup /staton/software/EnTAP-v0.10.5-beta/EnTAP \
+	--runN \
+	-i /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/gFACs/orthDB_filtered_genes.fasta \
+	-d /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP/bin/uniprot_sprot.dmnd \
+	-d /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP/bin/uniprot_trembl_plants.dmnd \
+	-d /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP/bin/refseq_plant.dmnd \
+	-t 8 &
 ```
