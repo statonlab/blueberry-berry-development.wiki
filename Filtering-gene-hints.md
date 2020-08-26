@@ -52,3 +52,18 @@ nohup /staton/software/EnTAP-v0.10.5-beta/EnTAP \
 	-d /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP/bin/refseq_plant.dmnd \
 	-t 8 &
 ```
+### Rerun gFACs taking enTAP results
+```bash
+spack load perl-bioperl
+nohup perl /staton/software/gFACs-master/gFACs.pl \
+ -f gFACs_gene_table \
+ --statistics \
+ --fasta /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
+ --entap-annotation /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP/entap_outfiles/final_results/final_annotations_no_contam_lvl1.tsv \
+ --annotated-all-genes-only \
+ --get-fasta-without-introns \
+ --get-protein-fasta \
+ --create-gff3 \
+ -O /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP_gFACs \
+ /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/gFACs/gFACs_filtered_gene_table.txt
+```
