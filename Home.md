@@ -23,3 +23,5 @@ Shared directory on SCINET
 [[Braker]]
 
 [[Filtering gene hints]]
+
+[[LoReAn]]
