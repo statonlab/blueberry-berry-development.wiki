@@ -4,6 +4,7 @@ Get an interactive qsub node
 ```bash
 qsub -I -A ACF-UTK0011 -q debug -l walltime=1:00:00,nodes=1:ppn=8
 ```
+**Notice!!** Request for larger RAM by `ppn=8`. ACF provide default 2G, not enough to build the SIF image. You will an error:`while making image from oci registry: while building SIF from layers: while creating squashfs: create command failed: exit status 1: FATAL ERROR: Out of memory (create_dir_entry)` if with the default RAM. 
 
 ### Install LoReAn
 Download the required files needed to run LoReAn
@@ -16,9 +17,21 @@ wget https://github.com/lfaino/LoReAn/raw/master/third_party/software/config.aug
 tar -zxvf config.augustus.tar.gz
 tar -zxvf RepeatMasker.Libraries.tar.gz
 ```
+Get the lastest GeneMark license from http://exon.gatech.edu/GeneMark/license_download.cgi. It doesn't matter which software to pick, just need the LINUX 64. Then decompress it and move it to home directory. This is required to get GeneMark work.
+```bash
+gunzip gm_key_64.gz
+mv gm_key_64 ~/.gm_key
+rm gm_key_64.gz
+```
+
 Install LoReAn through singularity
 ```bash
 singularity pull docker://lfaino/lorean:latest
 ```
 This step takes a while to download and build the SIF image. 
-Get an error:`while making image from oci registry: while building SIF from layers: while creating squashfs: create command failed: exit status 1: FATAL ERROR: Out of memory (create_dir_entry)`
+
+Test the LoReAn can be executed:
+```bash
+singularity exec -B Libraries/config/ -B Libraries/Libraries/ lorean_latest.sif lorean -h
+```
+If you see the manual page, it means lorean is installed successfully and ready to run!
