@@ -1,0 +1,1 @@
+Started with Singularity on ACF first. The analysis is stored in `/lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/`
