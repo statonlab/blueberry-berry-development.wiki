@@ -2,7 +2,7 @@ Started with Singularity on ACF first. The analysis is stored in `/lustre/haven/
 
 Get an interactive qsub node
 ```bash
-qsub -I -A ACF-UTK0011 -q debug -l walltime=1:00:00,nodes=1:ppn=1,naccesspolicy=singleaccount
+qsub -I -A ACF-UTK0011 -q debug -l walltime=1:00:00,nodes=1:ppn=8
 ```
 
 ### Install LoReAn
