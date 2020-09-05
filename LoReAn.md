@@ -35,3 +35,34 @@ Test the LoReAn can be executed:
 singularity exec -B Libraries/config/ -B Libraries/Libraries/ lorean_latest.sif lorean -h
 ```
 If you see the manual page, it means lorean is installed successfully and ready to run!
+
+### Run Lorean on the primary assembly
+The annotation takes three data
+1. Evidence data: illumina RNASeq evidence (fastq or sorted bam), IsoSeq long read evidence (fasta or fastq), drapper protein evidence (fasta)
+2. Repeat masking gff
+3. Masked genome
+
+Write a qsub job to run LoReAn.
+```bash
+#PBS -S /bin/bash
+#PBS -A ACF-UTK0011
+#PBS -N lorean
+#PBS -j oe
+#PBS -l nodes=1:ppn=16
+#PBS -l walltime=24:00:00
+
+cd $PBS_O_WORKDIR
+
+singularity exec -B /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/Libraries/config/ -B /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/Libraries/Libraries/ /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/lorean_latest.sif lorean \
+-rp /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/genome/Vdarrowii_genome.v1.2.fasta.masked.out.gff \
+-sr /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/RNAseq/berry_RNAseq.bam \
+-lr /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/RNAseq/berry_Isoseq.fasta \
+-pr /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/genome/V_corymbosum_Draper_v1.0-proteins.fasta \
+-sp darrowii \
+/lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/genome/Vdarrowii_genome.v1.2.fasta.masked \
+-d -t 16 --keep_tmp \
+--prefix_gene VacDa
+```
+`-d`: stranded mode.   
+`-t`: threads.    
+`-sp`: species ID for augustus
