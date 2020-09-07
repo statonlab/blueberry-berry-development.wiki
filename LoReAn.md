@@ -66,3 +66,16 @@ singularity exec -B /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/Librari
 `-d`: stranded mode.   
 `-t`: threads.    
 `-sp`: species ID for augustus
+
+It takes more than 24 hours, run it on staton server
+```bash
+nohup /staton/software/singularity/bin/singularity exec -B /staton/projects/blueberry_fruit_development/Libraries/config/ -B /staton/projects/blueberry_fruit_development/Libraries/Libraries/ /staton/software/LoReAn/lorean_latest.sif lorean \
+-rp /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/v1.2_mask/Vdarrowii_genome.v1.2.fasta.masked.out.gff \
+-sr /staton/projects/blueberry_fruit_development/annotation_20May/2_RNAmapping/berry_RNAseq.bam \
+-lr /staton/projects/blueberry_fruit_development/raw_data/IsoSeq/all_Isoseq.fasta \
+-pr /staton/projects/blueberry_fruit_development/Vcorymbosum/V_corymbosum_Draper_v1.0-proteins.fasta \
+-sp darrowii \
+/staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
+-d -t 10 --keep_tmp \
+--prefix_gene VacDa &
+```
