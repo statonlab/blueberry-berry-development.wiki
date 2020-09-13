@@ -53,9 +53,9 @@ Write a qsub job to run LoReAn.
 
 cd $PBS_O_WORKDIR
 
-singularity exec -B /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/Libraries/config/ -B /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/Libraries/Libraries/ /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/lorean_latest.sif lorean \
+singularity exec -B /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/Libraries/config/:/opt/LoReAn/third_party/software/augustus/config/ -B /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/Libraries/Libraries/:/usr/local/RepeatMasker/Libraries/ /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/lorean_latest.sif lorean \
 -rp /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/genome/Vdarrowii_genome.v1.2.fasta.masked.out.gff \
--sr /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/RNAseq/berry_RNAseq.bam \
+-sr /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/RNAseq/all_1.fq,/lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/RNAseq/all_2.fq \
 -lr /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/RNAseq/berry_Isoseq.fasta \
 -pr /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/genome/V_corymbosum_Draper_v1.0-proteins.fasta \
 -sp darrowii \
@@ -69,7 +69,7 @@ singularity exec -B /lustre/haven/proj/UTK0032/projects/LoReAn_blueberry/Librari
 
 It takes more than 24 hours, install singularity and run it on staton server. 
 ```bash
-nohup /staton/software/singularity/bin/singularity exec --bind /staton/projects/blueberry_fruit_development -B /staton/projects/blueberry_fruit_development/Libraries/config/ -B /staton/projects/blueberry_fruit_development/Libraries/Libraries/ /staton/software/LoReAn/lorean_latest.sif lorean \
+nohup /staton/software/singularity/bin/singularity exec -B /staton/projects/blueberry_fruit_development -B /staton/projects/blueberry_fruit_development/Libraries/config/:/opt/LoReAn/third_party/software/augustus/config/ /staton/software/LoReAn/lorean_latest.sif lorean \
 -rp /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/v1.2_mask/Vdarrowii_genome.v1.2.fasta.masked.out.gff \
 -sr /staton/projects/blueberry_fruit_development/annotation_20May/2_RNAmapping/berry_RNAseq.bam \
 -lr /staton/projects/blueberry_fruit_development/raw_data/IsoSeq/all_Isoseq.fasta \
@@ -81,4 +81,4 @@ nohup /staton/software/singularity/bin/singularity exec --bind /staton/projects/
 --keep_tmp \
 --prefix_gene VacDa &
 ```
-**Important Note!!** The container by default only interacts with $HOME directory so it doesn't read the file from the project directory or my working directory even I put the exact path of the file. `--bind /path/of/project/directory` will mount the directory of you desire to the singularity container. Then it can use/read the files in the working directory. 
+**Important Note!!** The container by default only interacts with $HOME directory so it doesn't read the file from the project directory or my working directory even I put the exact path of the file. `-B /path/of/project/directory` will mount the directory of you desire to the singularity container. Then it can use/read the files in the working directory. 
