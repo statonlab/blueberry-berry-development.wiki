@@ -82,3 +82,26 @@ nohup /staton/software/singularity/bin/singularity exec -B /staton/projects/blue
 --prefix_gene VacDa &
 ```
 **Important Note!!** The container by default only interacts with $HOME directory so it doesn't read the file from the project directory or my working directory even I put the exact path of the file. `-B /path/of/project/directory` will mount the directory of you desire to the singularity container. Then it can use/read the files in the working directory. 
+
+I kept getting this error when running with large datasets. This is probably due to the default memory setting...
+```txt
+at /opt/LoReAn/third_party/software/Trinity/util/support_scripts/../../Trinity line 3866.
+warning, cmd: /opt/LoReAn/third_party/software/Trinity/util/support_scripts/../../Trinity --single "Dir_STAR_shortreadsAligned.out.bam.sorted.bam.minC1.gff/seq10/2/1807347_1808210.trinity.reads" --output "Dir_STAR_shortreadsAligned.out.bam.sorted.bam.minC1.gff/seq10/2/1807347_1808210.trinity.reads.out" --CPU 1 --max_memory 3G --seqType fa --trinity_complete --full_cleanup --no_path_merging --max_reads_per_graph 100000   failed with ret: 32512, going to retry.
+Error, cannot determine salmon version installed from (salmon: error while loading shared libraries: liblzma.so.0: cannot open shared object file: No such file or directory
+succeeded(0), failed(78853)   100% completed.
+
+We are sorry, commands in file: [FailedCommands] failed.  :-(
+
+Error, cmd: /opt/LoReAn/third_party/software/Trinity/trinity-plugins/BIN/ParaFly -c trinity_GG.cmds -CPU 8 -v -shuffle  died with ret 256 at /opt/LoReAn/third_party/software/Trinity/Trinity line 2745.
+	main::process_cmd("/opt/LoReAn/third_party/software/Trinity/trinity-plugins/BIN/"...) called at /opt/LoReAn/third_party/software/Trinity/Trinity line 3414
+	main::run_partitioned_cmds("trinity_GG.cmds") called at /opt/LoReAn/third_party/software/Trinity/Trinity line 3372
+```
+I then try to run ParaFly by itself. It can be finished without error! 
+```bash
+# This is running in a screen
+singularity shell -B /staton/projects/blueberry_fruit_development /staton/software/LoReAn/lorean_latest.sif
+cd /staton/projects/blueberry_fruit_development/Lorean_Sep20/LoReAn_annotation/run/Trinity/trinity_out_dir
+/opt/LoReAn/third_party/software/Trinity/trinity-plugins/BIN/ParaFly -c trinity_GG.cmds -CPU 8 -v -shuffle
+# It finished in 12 hours!
+```
+Then restart the LoReAn pipeline, it is going to find the output file for each step, it the file existed, it will skip the step and continue from the next step.
