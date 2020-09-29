@@ -105,3 +105,47 @@ cd /staton/projects/blueberry_fruit_development/Lorean_Sep20/LoReAn_annotation/r
 # It finished in 12 hours!
 ```
 Then restart the LoReAn pipeline, it is going to find the output file for each step, it the file existed, it will skip the step and continue from the next step.
+
+Getting the memory error at the gmap aligning long read step! 
+```txt
+Traceback (most recent call last):
+  File "/opt/LoReAn/code/mapping.py", line 110, in gmap_map
+    gmapmap = subprocess.Popen(cmd, stdout=out_f, stderr=log, shell=True)
+  File "/usr/lib/python3.6/subprocess.py", line 729, in __init__
+    restore_signals, start_new_session)
+  File "/usr/lib/python3.6/subprocess.py", line 1295, in _execute_child
+    restore_signals, start_new_session, preexec_fn)
+OSError: [Errno 12] Cannot allocate memory
+```
+Preprocess Isoseq to get isoform clusters. Install pacbio softwares through conda in the `pbconda` environment. 
+```bash
+#PBS -S /bin/bash
+#PBS -A ACF-UTK0011
+#PBS -N pbccs
+#PBS -j oe
+#PBS -l nodes=1:ppn=16
+#PBS -l walltime=24:00:00
+
+cd $PBS_O_WORKDIR
+
+module load anaconda2
+source $ANACONDA2_SH
+conda activate pbconda
+ccs ./demultiplexed/1-Resub.C0xf11.subreads.bam 1-ccs.bam --min-rq 0.9 --num-threads 16
+```
+Create an file list, `ls *ccs.bam > flnc.fofn`. Then run isoseq cluster in ACF batch. 
+```bash
+#PBS -S /bin/bash
+#PBS -A ACF-UTK0011
+#PBS -N isoseq3
+#PBS -j oe
+#PBS -l nodes=1:ppn=16
+#PBS -l walltime=24:00:00
+
+cd $PBS_O_WORKDIR
+
+module load anaconda2
+source $ANACONDA2_SH
+conda activate pbconda
+isoseq3 cluster flnc.fofn clustered.bam --num-threads 16
+```
