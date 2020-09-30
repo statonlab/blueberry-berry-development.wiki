@@ -2,6 +2,7 @@ Shared directory on SCINET
 ```
 /project/gbru/gbru_sharewithjiali/
 ```
+[[Genome version control]]
     
 ### Genome assembly
 [[V.darrowii genome haplotyping]]
