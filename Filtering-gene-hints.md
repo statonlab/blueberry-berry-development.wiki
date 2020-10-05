@@ -5,7 +5,7 @@ spack load perl-bioperl
 perl /staton/software/gFACs-master/gFACs.pl \
  -f braker_2.05_gff3 \
  --statistics \
- --min-CDS-size 300 \
+ --min-CDS-size 100 \
  --min-exon-size 9 \
  --min-intron-size 9 \
  --fasta /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
