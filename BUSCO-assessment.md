@@ -17,6 +17,11 @@ spack load py-numpy
 export BUSCO_CONFIG_FILE="/staton/software/busco/config/myconfig.ini"
 ```
 ## Run BUSCO
+For genome assembly
 ```bash
-nohup /staton/software/busco/bin/busco -m genome -i /staton/projects/blueberry_fruit_development/Vdarrowii/fixed_hap2_assembly.fasta -o fixed_hap2 -l embryophyta_odb10 &
+nohup /staton/software/BUSCO_4.1.4/busco/bin/busco -m genome -i ../../../annotation_20July/repeatMask/Vdarrowii_genome.v2.3.fasta.masked -o hap2 -l embryophyta_odb10 -c 10 &
+```
+For annotated gene models/proteins
+```bash
+nohup /staton/software/BUSCO_4.1.4/busco/bin/busco -m proteins -i ../3_enTAP_gFACS/Vdarrowii_genome1.2.protein.fasta -o filter_protein -l embryophyta_odb10 -c 8
 ```
