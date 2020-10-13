@@ -1,6 +1,6 @@
-The analysis is stored in ``
+The analysis is stored in `/staton/projects/blueberry_fruit_development/analysis`
 
-Raw reads and FastQC was done previously, in ``. 
+Raw reads and FastQC was done previously, in `1_skewer_0819`. 
 
 ### STAR mapping
 1. Generate genome index
@@ -26,15 +26,16 @@ WARNING: --genomeSAindexNbases 14 is too large for the genome size=599785472, wh
 ```bash
 mkdir 6_star_Vdarrowii
 
-for R1 in ./1_skewer_0819/*pair1.fastq
+for R1 in ./1_skewer_0819/*pair1.fastq.gz
 do
     R2=$(echo $R1 | sed 's/pair1/pair2/g')
-    BASE=$(basename $R1 | sed 's/-trimmed-pair1.fastq//g')
+    BASE=$(basename $R1 | sed 's/-trimmed-pair1.fastq.gz//g')
     echo "R1 $R1"
     echo "R2 $R2"
     echo "base $BASE"
     /staton/software/STAR-2.7.3a/STAR \
 	--genomeDir ./Vd_idx \
+        --readFilesCommand zcat \
 	--readFilesIn $R1 $R2 \
 	--runThreadN 15 \
 	--outFileNamePrefix 6_star_Vdarrowii/$BASE.
