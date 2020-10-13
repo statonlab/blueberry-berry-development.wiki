@@ -28,3 +28,8 @@ Shared directory on SCINET
 [[LoReAn]]
 
 [[Isoseq clustering]]
+
+### RNA analysis
+[[Transcriptome analysis]]
+
+[[small RNA]]
