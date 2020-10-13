@@ -29,6 +29,8 @@ Shared directory on SCINET
 
 [[Isoseq clustering]]
 
+[[Gene duplication]]
+
 ### RNA analysis
 [[Transcriptome analysis]]
 
