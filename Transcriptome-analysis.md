@@ -5,6 +5,8 @@ Raw reads and FastQC was done previously, in ``.
 ### STAR mapping
 1. Generate genome index
 ```bash
+mkdir Vd_idx # make sure the genome index directly is created
+
 /staton/software/STAR-2.7.3a/STAR \
 --runMode genomeGenerate \
 --genomeDir ./Vd_idx \
@@ -12,8 +14,14 @@ Raw reads and FastQC was done previously, in ``.
 --runThreadN 20 \
 --sjdbGTFfile ../annotation_20May/7_braker_isoseq_filter/3_enTAP_gFACS/Vdarrowii_genome1.2.mRNA_exons.gff3 \
 --sjdbGTFtagExonParentTranscript Parent \
---sjdbOverhang 149
+--sjdbOverhang 149 \
+--genomeSAindexNbases 13
 ```
+Get a warning 
+```txt
+WARNING: --genomeSAindexNbases 14 is too large for the genome size=599785472, which may cause seg-fault at the mapping step. Re-run genome generation with recommended --genomeSAindexNbases 13
+```
+
 2. Run STAR mapping
 ```bash
 mkdir 6_star_Vdarrowii
