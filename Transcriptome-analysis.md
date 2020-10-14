@@ -40,3 +40,29 @@ do
 	--runThreadN 15 \
 	--outFileNamePrefix 6_star_Vdarrowii/$BASE.
 ```
+
+### HTSeq count
+Use the htseq-count from spack
+```bash
+BAS_DIR='/staton/projects/blueberry_fruit_development/analysis'
+spack load py-htseq
+spack load py-numpy
+
+for sample in $BAS_DIR/6_star_Vdarrowii/*sam
+do
+base=$( basename $sample | sed 's/.Aligned.out.sam//g')
+echo "base $base"
+echo "sample $sample"
+
+htseq-count \
+--format=sam \
+--order=name \
+--stranded=no \
+--type=mRNA \
+--idattr=ID \
+$sample \
+/staton/projects/blueberry_fruit_development/annotation_20May/7_braker_isoseq_filter/3_enTAP_gFACS/Vdarrowii_genome1.2.mRNA_exons.gff3 \
+>& $BAS_DIR/7_HTSeq_Vd/$base.counts.txt \
+2> $BAS_DIR/7_HTSeq_Vd/$base.log &
+done
+```
