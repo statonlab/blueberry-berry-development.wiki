@@ -1,8 +1,38 @@
+The genome duplication analysis is stored in `/staton/projects/blueberry_fruit_development/WGD_Oct20/`.       
+
 ### all to all BLAST
+Run BLASTP using the primary protein sequences from the selected species. 
+```bash
+mkdir 1_massBlast
+cd 1_massBlast
 
+nohup /staton/software/ncbi-blast-2.10.0+/bin/blastp -query ../species/Vdarrowii_genome1.2.protein.fasta -db ../species/Vdarrowii_db -out ./Vdarrowii.blast -evalue 1e-10 -outfmt 6 -max_target_seqs 5 &
+# sugar beet
+nohup /staton/software/ncbi-blast-2.10.0+/bin/blastp -query ../species/Bvulgaris_548_EL10_1.0.protein.fasta -db ../species/Bvulgaris_db -out ./Bvulgaris.blast -evalue 1e-10 -outfmt 6 -max_target_seqs 5 &
+# carrot
+nohup /staton/software/ncbi-blast-2.10.0+/bin/blastp -query ../species/Dcarota_388_v2.0.protein.fasta -db ../species/Dcarota_db -out ./Dcarota.blast -evalue 1e-10 -outfmt 6 -max_target_seqs 5 &
+# sunflower
+nohup /staton/software/ncbi-blast-2.10.0+/bin/blastp -query ../species/Hannuus_494_r1.2.protein.fasta -db ../species/Hannuus_db -out ./Hannuus.blast -evalue 1e-10 -outfmt 6 -max_target_seqs 5 &
+# lettuce 
+nohup /staton/software/ncbi-blast-2.10.0+/bin/blastp -query ../species/Lsativa_467_v5.protein.fasta -db ../species/Lsativa_db -out ./Lsativa.blast -evalue 1e-10 -outfmt 6 -max_target_seqs 5 &
+```
 ### Nnucifera control BLAST
+Lotus genome N.nucifera is used as an outgroup species for all eudicots. 
+```bash
+for d in /staton/projects/blueberry_fruit_development/WGD_Oct20/species/*protein.fasta
+do
+	base=$(basename $d | sed 's/.protein.fasta//g')
+	out_tsv=${base}_Nnu.tsv
 
+	echo "db $db"
+
+	/staton/software/ncbi-blast-2.10.0+/bin/blastp -query $d -db ../species/Nnucifera_db -out ./$out_tsv -evalue 1e-10 -outfmt 6 -max_target_seqs 5 &
+done
+```
 ### Compute duplication genes
+Using the DupGene_finder pipeline: https://github.com/qiao-xin/DupGen_finder
+
+1. 
 
 ### calculate Ka Ks
 Need to load dependencies
