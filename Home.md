@@ -1,6 +1,6 @@
 Shared directory on SCINET
 ```
-/project/gbru/gbru_sharewithjiali/
+/lustre/project/gbru/gbru_sharewithjiali/
 ```
 [[Genome version control]]
     
