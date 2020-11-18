@@ -52,6 +52,8 @@ nohup /staton/software/EnTAP-v0.10.5-beta/EnTAP \
 	-d /staton/projects/blueberry_fruit_development/annotation_20May/4_braker_filter/enTAP/bin/refseq_plant.dmnd \
 	-t 8 &
 ```
+**Attention!!** The default ontology search will assign `L=1` GO terms. And it will generate final results as lvl1.tsv. To print all GO levels, need to set `level=0` in the config.int or adding flag `--level 0` in the command. 
+
 ### Rerun gFACs taking enTAP results
 ```bash
 spack load perl-bioperl
