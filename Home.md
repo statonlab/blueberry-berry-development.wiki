@@ -31,6 +31,8 @@ Shared directory on SCINET
 
 [[Gene duplication]]
 
+[[Gene density and circos]]
+
 ### RNA analysis
 [[Transcriptome analysis]]
 
