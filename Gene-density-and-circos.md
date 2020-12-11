@@ -38,4 +38,23 @@ Run DensityMap.pl again and this time it worked!
 ```bash
 perl /staton/software/DensityMap/DensityMap.pl -i Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff -ty 'mRNA=both' -o genes_hap1.svg -ba white -sc 20000 -sh 100
 ```
-Output an svg file and density values in a csv file can be used later. 
+Output an svg file and density values in a csv file can be used later. It still doesn't generate the density correctly. The chromosome size has to be in the beginning of every chromosome starts.
+```bash
+grep -w 'chr1' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff > Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr2' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr3' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr4' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr5' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr6' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr7' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr8' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr9' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr10' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr11' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+grep -w 'chr12' Vdarrowii_genome1.2.chro.mRNA_exons.sorted.gff >> Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff
+```
+Run DensityMap again
+```bash
+perl /staton/software/DensityMap/DensityMap.pl -i Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff -ty 'mRNA=fused' -o genes_hap1.svg -ba white -sc 20000 -sh 100
+```
+Success! 
