@@ -58,3 +58,19 @@ Run DensityMap again
 perl /staton/software/DensityMap/DensityMap.pl -i Vdarrowii_genome1.2.chro.fixed.mRNA.sorted.gff -ty 'mRNA=fused' -o genes_hap1.svg -ba white -sc 20000 -sh 100
 ```
 Success! 
+
+Do the same steps for haplotigs assembly. The chromosome size are
+```txt
+##sequence-region chr13 1 40685161
+##sequence-region chr14 1 49086601
+##sequence-region chr15 1 37566127
+##sequence-region chr16 1 41859363
+##sequence-region chr17 1 40323479
+##sequence-region chr18 1 39321753
+##sequence-region chr19 1 34687227
+##sequence-region chr20 1 39882069
+##sequence-region chr21 1 35630704
+##sequence-region chr22 1 35066529
+##sequence-region chr23 1 39885218
+##sequence-region chr24 1 37555193
+```
