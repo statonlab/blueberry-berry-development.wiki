@@ -74,3 +74,22 @@ Do the same steps for haplotigs assembly. The chromosome size are
 ##sequence-region chr23 1 39885218
 ##sequence-region chr24 1 37555193
 ```
+
+### Circos for density map
+The circos density map includes multiple layers of information:
+ - repeats density (obtained from repeatmasker and DensityMap)
+ - gene density (from above steps)
+ - small RNA density (from small RNA annotation and DensityMap)
+ - GC content (calculate by the python script [GC_window.py](https://github.com/statonlab/blueberry-berry-development/blob/master/scripts/GC_window.py))
+ - synteny links (from SynMap DAGChainter output)
+
+Analysis are stored in `/staton/projects/blueberry_fruit_development/analysis_density/`.      
+Convert the DensityMap output to a bedgraph format for circos plot using the python script [edit_density.py](https://github.com/statonlab/blueberry-berry-development/blob/master/scripts/edit_density.py).
+```bash
+mkdir circos
+python edit_density.py densityMap/repeats_hap1.csv circos/repeats_hap1.bg
+python edit_density.py densityMap/repeats_hap2.csv circos/repeats_hap2.bg
+# merge the two haplotigs assembles together
+cat circos/repeats_hap* > circos/repeats_all.bg
+```
+Do the same to genes and small RNAs. Plot circos with all data files. 
