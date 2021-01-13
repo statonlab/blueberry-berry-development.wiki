@@ -17,8 +17,8 @@ rm *sam
 samtools depth -a PacBio_alignment.v1.2.bam > readdepth.v1.2.txt
 samtools depth -a PacBio_alignment.v2.3.bam > readdepth.v2.3.txt
 # take a pair of chromosomes from the two assemblies (plot script too slow if using all chromosomes)
-grep -w 'chr3' readdepth.v1.2.txt > readdepth_chr3.v1.2.txt
-grep -w 'chr15' readdepth.v2.3.txt > readdepth_chr15.v2.3.txt
+grep -w 'chr4' readdepth.v1.2.txt > readdepth_chr4.v1.2.txt
+grep -w 'chr16' readdepth.v2.3.txt > readdepth_chr16.v2.3.txt
 ```
 Plot line graph and histogram using python scripts in this repo. 
 
@@ -41,7 +41,7 @@ Calculate read depth again.
 samtools depth -a unique.v1.2.bam > readdepth.uniq.v1.2.txt &
 samtools depth -a unique.v2.3.bam > readdepth.uniq.v2.3.txt &
 # extract one chromosome from each assembly
-grep -w 'chr3' readdepth.uniq.v1.2.txt > readdepth_chr3.uniq.v1.2.txt &
-grep -w 'chr15' readdepth.uniq.v2.3.txt > readdepth_chr3.uniq.v2.3.txt &
+grep -w 'chr4' readdepth.uniq.v1.2.txt > readdepth_chr4.uniq.v1.2.txt &
+grep -w 'chr16' readdepth.uniq.v2.3.txt > readdepth_chr16.uniq.v2.3.txt &
 ```
-Use the same python scripts for plotting. 
+Use the same python scripts for plotting.
