@@ -15,6 +15,9 @@ Shared directory on SCINET
 [[Align RNAseq to both assemblies]]
 
 [[BUSCO assessment]]
+
+[[assess read depth of the assembly]]
+
 ### Genome annotation
 
 [[Synteny analysis]]
