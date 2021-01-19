@@ -32,7 +32,13 @@ done
 ### Compute duplication genes
 Using the DupGene_finder pipeline: https://github.com/qiao-xin/DupGen_finder
 
-1. 
+1. identify duplicated gene pairs
+```bash
+cd /staton/projects/blueberry_fruit_development/WGD_Oct20/2_GeneDup
+/staton/software/DupGen_finder/DupGen_finder-unique.pl -i data -t Vcorymbosum -c Nnu -o results
+# -i data directory should contain all blast results
+# -t query species -c control species
+```
 
 ### calculate Ka Ks
 Need to load dependencies
