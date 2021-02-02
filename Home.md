@@ -43,5 +43,5 @@ Shared directory on SCINET
 
 [[small RNA]]
 
-## Compare Vdarrowii to Vcorymbosum
+### Compare Vdarrowii to Vcorymbosum
 [[Orthofinder]]
