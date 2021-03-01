@@ -25,13 +25,13 @@ Download the latest version of [gt](http://genometools.org/pub/binary_distributi
 
 Follow the LTR_retriever manual (https://github.com/oushujun/LTR_retriever/blob/master/Manual.pdf).
 ```bash
-* create genome index
+# create genome index
 /staton/software/gt-1.6.1-Linux_x86_64_x86_64-64bit/bin/gt suffixerator \
 -db ../Vdarrowii/Vdarrowii_genome.v1.2.fasta \
 -indexname Vdarrowii.v1.2.fa \
 -tis -suf -lcp -des -ssp -sds -dna
 
-* run LTRharvest
+# run LTRharvest
 /staton/software/gt-1.6.1-Linux_x86_64_x86_64-64bit/bin/gt ltrharvest \
 -index Vdarrowii.v1.2.fa -similar 90 -vic 10 -seed 20 -seqids yes \
 -minlenltr 100 -maxlenltr 7000 -mintsd 4 -maxtsd 6 -motif TGCA -motifmis 1 > Vdarrowii.harvest.scn
@@ -48,6 +48,9 @@ conda activate LTR_retriever
 LTR_retriever -genome Vdarrowii_genome.v1.2.fasta -inharvest Vdarrowii.fa.rawLTR.scn -threads 20
 ```
 ### run LAI
+Using genome fasta file, and two files generated from LTR_retriever (a pass.list file and a fasta.out file)
 ```bash
-LAI -genome Vdarrowii_genome.v1.2.fasta -intact Vdarrowii.fa.pass.list -all Vdarrowii.fa.out
+LAI -genome Vdarrowii_genome.v1.2.fasta -intact Vdarrowii_genome.v1.2.fasta.pass.list -all Vdarrowii_genome.v1.2.fasta.out
 ```
+Result output in `Vdarrowii_genome.v1.2.fasta.out.LAI`.      
+blueberry whole genome LAI is 18.18.
