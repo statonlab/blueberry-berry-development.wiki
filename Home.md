@@ -24,6 +24,8 @@ Shared directory on SCINET
 
 [[repeats masking and density ideogram]]
 
+[[LTR index]]
+
 [[Braker]]
 
 [[Filtering gene hints]]
