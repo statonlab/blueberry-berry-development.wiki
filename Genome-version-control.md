@@ -20,5 +20,9 @@
 `rename/Vdarrowii_genome.v2.2.fasta` - chromosome level haplotigs assembly, follow primary synteny direction.         
 `rename/Vdarrowii_genome.v2.3.fasta` - chromosome level haplotigs assembly, rename after primary order. (CoGe Id: id59919)         
 `repeatMask/Vdarrowii_genome.v2.3.fasta.masked` - masked v2.3 genome.      
+* Final genome assembly
+`/staton/projects/blueberry_fruit_development/Vdarrowii` genome fasta files are stored.      
+`Vdarrowii_genome.v1.3.fasta` - include mitochondria and chloroplast contigs, previous extracted from the draft contigs.  
+`Vdarrowii_genome.v2.4.fasta` - chromosome header changed. Same sequences as v2.3.
 
 
