@@ -64,38 +64,17 @@ nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
 --softmasking \
 --species=Vdarrowii_v1.2_with_Protein &
 ```
-Genomethreader cannot use multiple cores, and takes more than a week to run...so I changed to use prothint with GeneMark-ES. 
+_NOTICE!_ Genomethreader cannot use multiple cores, and takes more than a week to run...so I changed to use prothint with GeneMark-ES. 
 
-1. using plant proteins from orthoDB and V.corymbosum proteins. Prepare protein database follow the [prothint manual](https://github.com/gatech-genemark/ProtHint#protein-database-preparation)
+1. using plant proteins from V. corymbosum proteins. 
 ```bash
-# download the orthodb plant set, concatenate V.corymbosum proteins
-cat plants/Rawdata/* ../Vcorymbosum/V_corymbosum_Draper_v1.0-proteins-nameTruncated.fasta > proteins.fasta
 # run prothint. default is using all available threads, will take up all cores, so specify using 20 threads here.
 conda activate braker # the program will use perl modules already installed in the braker environment. 
-nohup python /staton/software/ProtHint/bin/prothint.py /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked /staton/projects/blueberry_fruit_development/orthoDB/proteins.fasta --threads 20 &
+nohup python /staton/software/ProtHint/bin/prothint.py /staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked /staton/projects/blueberry_fruit_development/Vcorymbosum/V_corymbosum_Draper_v1.0-proteins-nameTruncated.fasta --threads 20 &
 ```
-2. run braker using RNAseq and protein evidence from ProtHints
-```bash
-conda activate braker
-spack load samtools
-spack load bamtools
-spack load blast-plus@2.9.0
-nohup perl /staton/software/BRAKER2_3/scripts/braker.pl \
---genome=/staton/projects/blueberry_fruit_development/annotation_20May/1_repeatMask/Vdarrowii_genome.v1.2.fasta.masked \
---etpmode \
---bam=/staton/projects/blueberry_fruit_development/annotation_20May/2_RNAmapping/berry_RNAseq.bam \
---GENEMARK_PATH=/staton/software/GeneMark_012320/gm_et_linux_64/ \
---AUGUSTUS_CONFIG_PATH=/staton/software/Augustus_3.3.3/config/ \
---AUGUSTUS_BIN_PATH=/staton/software/Augustus_3.3.3/bin/ \
---AUGUSTUS_SCRIPTS_PATH=/staton/software/Augustus_3.3.3/scripts/ \
---CDBTOOLS_PATH=/staton/software/cdbfasta/ \
---gff3 \
---softmasking \
---evidence=/staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker_proteins_Vc/prothint/plants/evidence_augustus.gff \
---prothints=/staton/projects/blueberry_fruit_development/annotation_20May/3_braker/braker_proteins_Vc/prothint/plants/prothint_augustus.gff \
---species=Vdarrowii_v1.2_plant_Protein &
-```
-3. run braker with RNAseq and V.corymbosum proteins only
+This step generated output files used in the next step.
+
+2. run braker with RNAseq and V.corymbosum proteins only
 ```bash
 spack load samtools
 spack load bamtools
