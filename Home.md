@@ -3,6 +3,8 @@ Shared directory on SCINET
 /lustre/project/gbru/gbru_sharewithjiali/
 ```
 [[Genome version control]]
+
+[[NCBI submission annotation]]
     
 ### Genome assembly
 [[V.darrowii genome haplotyping]]
