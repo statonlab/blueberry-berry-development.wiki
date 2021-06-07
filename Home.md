@@ -5,6 +5,8 @@ Shared directory on SCINET
 [[Genome version control]]
 
 [[NCBI submission annotation]]
+
+[[GDV submission prep]]
     
 ### Genome assembly
 [[V.darrowii genome haplotyping]]
