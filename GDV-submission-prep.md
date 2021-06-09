@@ -10,7 +10,7 @@ I would like to put fasta and gff files before removing terminal Ns, to be consi
 /staton/software/bedtools2/bin/bedtools getfasta -fi Vdarrowii_genome.v2.4.fasta -bed Vdarrowii_genome.v2.4.fasta.masked.gff3 -fo Vdarrowii_genome.v2.4.repeats.fasta -name -s
 ```
 
-Files in the folder:
+### Files in the uploaded folder:
 ```shell
 Vdarrowii_genome.v1.2.CDS.fasta # gene CDS fasta for primary haplotype
 Vdarrowii_genome.v1.2.fasta # genome assembly fasta for primary haplotype
