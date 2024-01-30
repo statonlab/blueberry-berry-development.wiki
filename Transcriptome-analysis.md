@@ -39,6 +39,7 @@ do
 	--readFilesIn $R1 $R2 \
 	--runThreadN 15 \
 	--outFileNamePrefix 6_star_Vdarrowii/$BASE.
+done
 ```
 
 ### HTSeq count
